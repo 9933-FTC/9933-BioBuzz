@@ -40,7 +40,7 @@ public void loop() {
         step = 1010;
 
     } else if (step == 1010) {
-        drive.autoMove(0, 6, 0);
+        drive.autoMove(0, 6, -20);
         if (drive.isRobotAtTarget()) {
             timer.reset();
             step = 1020;
@@ -52,7 +52,7 @@ public void loop() {
         }
 
     } else if (step == 2010) {
-        Shooter.setShooterVelocity(1250);
+        Shooter.setShooterVelocity(1245);
         timer.reset();
         step = 2020;
 
@@ -63,34 +63,28 @@ public void loop() {
 
     } else if (step == 2030) {
         Delivery.startDelivery();
+        Intake.lessIntake();
+
         timer.reset();
         step = 2040;
 
     } else if (step == 2040) {
         if (timer.seconds() >= 8) {
-            step = 2050;
+            step = 3000;
         }
 
-    } else if (step == 2050) {
-        Delivery.stopDelivery();
-        Intake.lessIntake();
-        step = 3000;
+
 
     } else if (step == 3000) {
-        Intake.stopIntake();
-        Delivery.startDelivery();
-        timer.reset();
-        step = 3001;
-
-    } else if (step == 3001) {
         if (timer.seconds() >= 4) {
+            Intake.stopIntake();
             Delivery.stopDelivery();
             Shooter.stopShooter();
             step = 3010;
         }
 
     } else if (step == 3010) {
-        drive.autoMove(-28, 0, 0);
+        drive.autoMove(-28, 0, 20);
         if (drive.isRobotAtTarget()) {
             timer.reset();
             step = 3020;
