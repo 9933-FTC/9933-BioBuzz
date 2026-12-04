@@ -27,10 +27,10 @@ public class LimeLightSubSystem {
 
     public void SetAllianceColor(boolean IsRedAlliance) {
         if (IsRedAlliance) {
-            LemonLight.pipelineSwitch(0);
+            LemonLight.pipelineSwitch(1);
 
         } else {
-            LemonLight.pipelineSwitch(1);
+            LemonLight.pipelineSwitch(0);
         }
 
         LemonLight.start();
