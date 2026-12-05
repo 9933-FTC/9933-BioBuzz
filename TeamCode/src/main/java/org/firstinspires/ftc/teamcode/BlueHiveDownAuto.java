@@ -44,9 +44,14 @@ public class BlueHiveDownAuto extends TurtleOpMode {
             step = 1010;
 
         } else if (step == 1010) {
-            drive.autoMove(0, 6, -17);
+            drive.autoMove(0, 6, 0);
             if (drive.isRobotAtTarget()) {
                 timer.reset();
+                step = 1011;
+            }
+        }else if (step == 1011){
+            drive.autoMove(0, 0, -17);
+            if (drive.isRobotAtTarget()){
                 step = 1020;
             }
         } else if (step == 1020) {
@@ -61,7 +66,7 @@ public class BlueHiveDownAuto extends TurtleOpMode {
             step = 2020;
 
         } else if (step == 2020) {
-            if (timer.seconds() >= 6) {
+            if (timer.seconds() >= 8) {
                 step = 2030;
             }
 
@@ -72,7 +77,7 @@ public class BlueHiveDownAuto extends TurtleOpMode {
             step = 2040;
 
         } else if (step == 2040) {
-            if (timer.seconds() >= 8) {
+            if (timer.seconds() >= 5) {
                 step = 2050;
             }
 
@@ -100,11 +105,16 @@ public class BlueHiveDownAuto extends TurtleOpMode {
                 step = 3030;
             }
         } else if (step == 3030) {
-            drive.autoMove(42, 0, 17);
+            drive.autoMove(42, 0, 0);
             if (drive.isRobotAtTarget()) {
                 timer.reset();
-                step = 3040;
+                step = 3031;
             }
+        }else if (step == 3031){
+            drive.autoMove(0,0,17);
+           if (drive.isRobotAtTarget()){
+               step = 3040;
+           }
         } else if (step == 3040) {
             // This is called a dwell timer, used to make sure systems stop and inputs updated before moving onto the next move
             if (timer.seconds() >= 0.5) {

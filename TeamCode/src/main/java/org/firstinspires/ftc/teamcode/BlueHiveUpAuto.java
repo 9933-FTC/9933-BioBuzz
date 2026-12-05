@@ -40,11 +40,18 @@ public class BlueHiveUpAuto extends TurtleOpMode {
             step = 1010;
 
         } else if (step == 1010) {
-            drive.autoMove(0, 6, -17);
+            drive.autoMove(0, 6, 0);
             if (drive.isRobotAtTarget()) {
                 timer.reset();
+                step = 1011;
+            }
+        } else if (step == 1011){
+            drive.autoMove(0, 0, -17);
+            if (drive.isRobotAtTarget()){
                 step = 1020;
             }
+
+
         } else if (step == 1020) {
             // This is called a dwell timer, used to make sure systems stop and inputs updated before moving onto the next move
             if (timer.seconds() >= 0.5) {
@@ -57,7 +64,7 @@ public class BlueHiveUpAuto extends TurtleOpMode {
             step = 2020;
 
         } else if (step == 2020) {
-            if (timer.seconds() >= 5) {
+            if (timer.seconds() >= 3) {
                 step = 2030;
             }
 
@@ -68,7 +75,7 @@ public class BlueHiveUpAuto extends TurtleOpMode {
             step = 2040;
 
         } else if (step == 2040) {
-            if (timer.seconds() >= 8) {
+            if (timer.seconds() >= 5) {
                 step = 3000;
             }
 
@@ -78,7 +85,7 @@ public class BlueHiveUpAuto extends TurtleOpMode {
             step = 3001;
 
         } else if (step == 3001) {
-            if (timer.seconds() >= 4) {
+            if (timer.seconds() >= 3) {
                 Delivery.stopDelivery();
                 Shooter.stopShooter();
                 Intake.stopIntake();
@@ -86,12 +93,19 @@ public class BlueHiveUpAuto extends TurtleOpMode {
             }
 
         } else if (step == 3010) {
-            drive.autoMove(-28, 0, 17);
+            drive.autoMove(-28, 0, 0);
             if (drive.isRobotAtTarget()) {
                 timer.reset();
-                step = 3020;
+                step = 3011;
             }
-        } else if (step == 3020) {
+        } else if (step == 3011) {
+            drive.autoMove(0, 0, 17);
+        if (drive.isRobotAtTarget()){
+            step = 3020;
+        }
+
+
+    } else if (step == 3020) {
             drive.autoMove(-28, 0, 0);
             if (drive.isRobotAtTarget()) {
                 timer.reset();

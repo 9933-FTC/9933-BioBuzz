@@ -40,11 +40,20 @@ public void loop() {
         step = 1010;
 
     } else if (step == 1010) {
-        drive.autoMove(0, 6, -20);
+        drive.autoMove(0, 6, 0);
         if (drive.isRobotAtTarget()) {
             timer.reset();
-            step = 1020;
+            step = 1011;
         }
+
+    }else if (step == 1011){
+        drive.autoMove(0, 0, -20);
+        if (drive.isRobotAtTarget()){
+            step = 1020;
+
+        }
+
+
     } else if (step == 1020) {
         // This is called a dwell timer, used to make sure systems stop and inputs updated before moving onto the next move
         if (timer.seconds() >= 0.5) {
@@ -69,14 +78,14 @@ public void loop() {
         step = 2040;
 
     } else if (step == 2040) {
-        if (timer.seconds() >= 8) {
+        if (timer.seconds() >= 5) {
             step = 3000;
         }
 
 
 
     } else if (step == 3000) {
-        if (timer.seconds() >= 4) {
+        if (timer.seconds() >= 3) {
             Intake.stopIntake();
             Delivery.stopDelivery();
             Shooter.stopShooter();
@@ -84,11 +93,19 @@ public void loop() {
         }
 
     } else if (step == 3010) {
-        drive.autoMove(-28, 0, 20);
+        drive.autoMove(-28, 0, 0);
         if (drive.isRobotAtTarget()) {
             timer.reset();
-            step = 3020;
+            step = 3011;
         }
+
+    }else if  (step == 3011){
+        drive.autoMove(0, 0, 20);
+        if (drive.isRobotAtTarget()){
+            step = 3020;
+
+        }
+
         } else if (step == 3020) {
             drive.autoMove(-28, 0, 0);
             if (drive.isRobotAtTarget()) {

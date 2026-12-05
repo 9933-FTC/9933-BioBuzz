@@ -55,6 +55,16 @@ public class JBTeleOpRed extends TurtleOpMode {
         } else if (gamepad1.dpad_left) {
             Flowery.reverseFLower();
         }
+        telemetry.addLine("OPShoot=Right_Bumper");
+        telemetry.addLine("OPFullIntake=Left_Bumper");
+        telemetry.addLine("OPSmallIntake=Left_Trigger");
+        telemetry.addLine("OPOuttake=A");
+        telemetry.addLine("OPDeliveryUp=Dpad_Up");
+        telemetry.addLine("OPDeliveryDown=Dpad_Down");
+        telemetry.addLine("OPShoot=Right_Bumper");
+        telemetry.addLine("DriverFlowerLeft=Dpad_left");
+        telemetry.addLine("DriverFlowerRight=Dpad_Right");
+        telemetry.addLine("DiverMove=Joysticks");
     }
 }
 
