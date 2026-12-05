@@ -15,8 +15,8 @@ public class DriveSubsystem {
     DcMotorEx frontLeft, frontRight, rearLeft, rearRight;
     IMU gyro ;
     boolean isRobotAtTarget = true;
-    double autoMoveKP = 0.04, autoStrafeKP = 0.08,   autoTurnKP = 0.01;
-    double autoMoveTolerance = 1.5, autoTurnTolerance = 2;
+    double autoMoveKP = 0.04, autoStrafeKP = 0.08,   autoTurnKP = 0.02;
+    double autoMoveTolerance = 1.5, autoTurnTolerance = 3;
     double forwardOffset = 0, leftOffset = 0, turnOffset = 0;
     double forwardPodOffset = -6.25, leftPodOffset = 4;
 

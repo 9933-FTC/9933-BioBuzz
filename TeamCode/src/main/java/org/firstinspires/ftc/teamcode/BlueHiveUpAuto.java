@@ -40,7 +40,7 @@ public class BlueHiveUpAuto extends TurtleOpMode {
             step = 1010;
 
         } else if (step == 1010) {
-            drive.autoMove(0, 6, -17);
+            drive.autoMove(0, 6, -14);
             if (drive.isRobotAtTarget()) {
                 timer.reset();
                 step = 1020;
@@ -86,7 +86,7 @@ public class BlueHiveUpAuto extends TurtleOpMode {
             }
 
         } else if (step == 3010) {
-            drive.autoMove(-28, 0, 17);
+            drive.autoMove(-28, 0, 14);
             if (drive.isRobotAtTarget()) {
                 timer.reset();
                 step = 3020;

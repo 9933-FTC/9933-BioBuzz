@@ -112,9 +112,7 @@ public void loop() {
                 step = 3060;
             }
         } else if (step == 3060) {
-            drive.autoMove(
-
-                    -10, 0, 0);
+            drive.autoMove(-10, 0, 0);
             if (drive.isRobotAtTarget()) {
                 timer.reset();
                 step = 3070;
