@@ -40,7 +40,7 @@ public void loop() {
         step = 1010;
 
     } else if (step == 1010) {
-        drive.autoMove(0, 6, -20);
+        drive.autoMove(0, 6, -17);
         if (drive.isRobotAtTarget()) {
             timer.reset();
             step = 1020;
@@ -84,7 +84,7 @@ public void loop() {
         }
 
     } else if (step == 3010) {
-        drive.autoMove(-28, 0, 20);
+        drive.autoMove(-28, 0, 17);
         if (drive.isRobotAtTarget()) {
             timer.reset();
             step = 3020;
@@ -112,7 +112,9 @@ public void loop() {
                 step = 3060;
             }
         } else if (step == 3060) {
-            drive.autoMove(-10, 0, 0);
+            drive.autoMove(
+
+                    -10, 0, 0);
             if (drive.isRobotAtTarget()) {
                 timer.reset();
                 step = 3070;
