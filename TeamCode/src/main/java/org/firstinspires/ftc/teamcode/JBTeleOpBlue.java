@@ -36,9 +36,9 @@ public class JBTeleOpBlue extends TurtleOpMode {
         } else {
             Intake.stopIntake();
         }
-        if (gamepad2.dpad_up) {
+        if (gamepad1.dpad_up) {
             Delivery.startDelivery();
-        } else if (gamepad2.dpad_down) {
+        } else if (gamepad1.dpad_down) {
             Delivery.reverseDelivery();
         } else {
             Delivery.stopDelivery();
@@ -64,7 +64,6 @@ public class JBTeleOpBlue extends TurtleOpMode {
         telemetry.addLine("DriverFlowerLeft=Dpad_left");
         telemetry.addLine("DriverFlowerRight=Dpad_Right");
         telemetry.addLine("DiverMove=Joysticks");
-
     }
 }
 
